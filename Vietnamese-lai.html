@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vietnamese “lại” — interactive notes</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --vi-underline: #b45309;
+      --btn-bg: #f3f4f6;
+      --btn-border: #d1d5db;
+      --btn-text: #111827;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      margin-top: 2.2rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid color-mix(in srgb, CanvasText 15%, transparent);
+    }
+
+    h3 { margin-top: 1.6rem; }
+
+    .lead {
+      font-size: 1.08rem;
+      color: color-mix(in srgb, CanvasText 78%, transparent);
+    }
+
+    .vi {
+      border-bottom: 2px dotted var(--vi-underline);
+      font-weight: 600;
+      white-space: normal;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.9rem;
+      height: 1.7rem;
+      margin: 0 0.15rem 0 0.25rem;
+      padding: 0 0.45rem;
+      border: 1px solid var(--btn-border);
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: 0.78rem;
+      cursor: pointer;
+      vertical-align: middle;
+      line-height: 1;
+      user-select: none;
+    }
+    .play-btn:hover { filter: brightness(0.95); }
+    .play-btn:active { transform: translateY(1px); }
+    .play-btn:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--vi-underline);
+      background: color-mix(in srgb, CanvasText 6%, transparent);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .note {
+      padding: 0.9rem 1rem;
+      border: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
+      border-radius: 10px;
+      background: color-mix(in srgb, CanvasText 5%, transparent);
+      font-size: 0.95rem;
+    }
+
+    /* Voice source panel */
+    .voice-panel {
+      margin: 1.5rem 0 1.75rem;
+      padding: 0.9rem 1.1rem 1rem;
+      border: 1px solid color-mix(in srgb, CanvasText 22%, transparent);
+      border-radius: 12px;
+      background: color-mix(in srgb, CanvasText 4%, transparent);
+      font-size: 0.95rem;
+    }
+    .voice-panel legend {
+      padding: 0 0.5rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .voice-status {
+      margin: 0.25rem 0 0.75rem;
+      color: color-mix(in srgb, CanvasText 75%, transparent);
+      font-size: 0.92rem;
+    }
+    .voice-option {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid color-mix(in srgb, CanvasText 10%, transparent);
+    }
+    .voice-option:last-child { border-bottom: none; }
+    .voice-option > input[type="radio"] { margin: 0; }
+    .voice-option > label {
+      flex: 1 1 auto;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.5rem;
+      line-height: 1.35;
+    }
+    .voice-tag {
+      display: inline-block;
+      padding: 0.05rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .voice-tag.agent  { background: #fde68a; color: #78350f; border: 1px solid #d97706; }
+    .voice-tag.local  { background: color-mix(in srgb, CanvasText 12%, transparent); border: 1px solid color-mix(in srgb, CanvasText 30%, transparent); }
+    .voice-tag.online { background: #dbeafe; color: #1e3a8a; border: 1px solid #60a5fa; }
+    .voice-meta {
+      color: color-mix(in srgb, CanvasText 65%, transparent);
+      font-size: 0.85rem;
+    }
+    .test-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.3rem;
+      height: 1.65rem;
+      padding: 0 0.5rem;
+      border: 1px solid #9ca3af;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #111827;
+      font-size: 0.74rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .test-btn:active { transform: translateY(1px); }
+    .voice-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+      cursor: pointer;
+    }
+    .voice-note {
+      margin: 0.8rem 0 0;
+      font-size: 0.9rem;
+      color: color-mix(in srgb, CanvasText 72%, transparent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --vi-underline: #f59e0b;
+        --btn-bg: #1f2937;
+        --btn-border: #4b5563;
+        --btn-text: #f9fafb;
+      }
+      .voice-tag.agent  { background: #78350f; color: #fde68a; border-color: #b45309; }
+      .voice-tag.online { background: #1e3a8a; color: #dbeafe; border-color: #60a5fa; }
+      .test-btn { background: #1f2937; border-color: #4b5563; color: #f9fafb; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <h1>Vietnamese <span class="vi" lang="vi">lại</span> — more than “again”</h1>
+
+  <p class="lead">
+    It’s a great observation. You’re right that “lại” is far more than just “again,”
+    but it’s not a case of <em>unrelated</em> dual meanings. Instead, “lại” is a classic
+    example of <strong>polysemy</strong>: one single word with a core meaning that
+    extends into a whole network of related senses. In fact, one major Vietnamese
+    dictionary lists <strong>27 different meanings</strong> for “lại” across verb,
+    adverb, and combined forms.
+  </p>
+
+  <p>
+    The key to understanding it is to start from its <strong>core spatial meaning</strong>
+    and see how everything else grows out of it.
+  </p>
+
+  <!-- VOICE SOURCE PANEL -->
+  <fieldset class="voice-panel" id="voicePanel">
+    <legend>Voice source for the ▶ buttons</legend>
+
+    <p class="voice-status" id="voiceStatus">Loading browser voices…</p>
+
+    <div id="voiceOptions" aria-live="polite"></div>
+
+    <label class="voice-toggle">
+      <input type="checkbox" id="showAllVoices">
+      Show all browser voices (not just Vietnamese)
+    </label>
+
+    <p class="voice-note">
+      <strong>Audio files</strong> are the MP3/WAV clips generated by the Python TTS
+      agent (paths like <code>audio/lai.mp3</code>). <strong>Browser voices</strong>
+      come from the browser’s own speech synthesis: Microsoft’s online neural voices
+      in Edge, Google’s remote voices in Chrome, or the local Windows voices in any
+      browser. Browsers cannot see each other’s online voices, so this list
+      legitimately differs between Edge, Chrome, and Firefox.
+    </p>
+  </fieldset>
+
+  <h2>The core meaning: “return” or “move in the opposite direction”</h2>
+
+  <p>
+    At its heart, “lại” is a <strong>verb of motion</strong>. As a verb, it has two
+    main senses:
+  </p>
+
+  <ol>
+    <li>
+      <strong>To move in the opposite direction</strong> from a previous movement —
+      for example,
+      <span class="vi" lang="vi">kẻ đi người lại</span><button class="play-btn" type="button" data-vi="kẻ đi người lại" data-audio="audio/ke-di-nguoi-lai.mp3" aria-label="Play kẻ đi người lại">▶</button>
+<button class="play-btn" type="button" data-vi="kẻ đi người lại" data-audio="audio/ke-di-nguoi-lai-vieneu.mp3" aria-label="Play kẻ đi người lại (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="kẻ đi người lại" data-audio="audio/ke-di-nguoi-lai-omnivoice.mp3" aria-label="Play kẻ đi người lại (OmniVoice)">▶</button>
+      (“one goes, the other returns”).
+    </li>
+    <li>
+      <strong>To come or move toward a nearby point</strong> — for example,
+      <span class="vi" lang="vi">lại đây với mẹ</span><button class="play-btn" type="button" data-vi="lại đây với mẹ" data-audio="audio/lai-day-voi-me.mp3" aria-label="Play lại đây với mẹ">▶</button>
+<button class="play-btn" type="button" data-vi="lại đây với mẹ" data-audio="audio/lai-day-voi-me-vieneu.mp3" aria-label="Play lại đây với mẹ (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="lại đây với mẹ" data-audio="audio/lai-day-voi-me-omnivoice.mp3" aria-label="Play lại đây với mẹ (OmniVoice)">▶</button>
+      (“come here to me”).
+    </li>
+  </ol>
+
+  <p>
+    This core idea of <strong>returning, reversing direction, or coming back to a
+    point</strong> is the seed from which most of its other uses grow.
+  </p>
+
+  <h2>How the core meaning extends into many functions</h2>
+
+  <p>
+    When “lại” is used as a <strong>function word</strong> (an adverb or particle),
+    its meanings are not random; they are metaphorical extensions of that core idea
+    of “return” or “reverse.”
+  </p>
+
+  <h3>1. Repetition (“again”) — returning to a previous action or state</h3>
+
+  <p>
+    This is the sense you already know. It can indicate that an action is repeated
+    or resumed. For example,
+    <span class="vi" lang="vi">xây lại</span><button class="play-btn" type="button" data-vi="xây lại" data-audio="audio/xay-lai.mp3" aria-label="Play xây lại">▶</button>
+<button class="play-btn" type="button" data-vi="xây lại" data-audio="audio/xay-lai-vieneu.mp3" aria-label="Play xây lại (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="xây lại" data-audio="audio/xay-lai-omnivoice.mp3" aria-label="Play xây lại (OmniVoice)">▶</button>
+    (“build again”),
+    <span class="vi" lang="vi">nói lại</span><button class="play-btn" type="button" data-vi="nói lại" data-audio="audio/noi-lai.mp3" aria-label="Play nói lại">▶</button>
+<button class="play-btn" type="button" data-vi="nói lại" data-audio="audio/noi-lai-vieneu.mp3" aria-label="Play nói lại (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="nói lại" data-audio="audio/noi-lai-omnivoice.mp3" aria-label="Play nói lại (OmniVoice)">▶</button>
+    (“say again”). It can also mean returning to a former state:
+    <span class="vi" lang="vi">khỏe lại</span><button class="play-btn" type="button" data-vi="khỏe lại" data-audio="audio/khoe-lai.mp3" aria-label="Play khỏe lại">▶</button>
+<button class="play-btn" type="button" data-vi="khỏe lại" data-audio="audio/khoe-lai-vieneu.mp3" aria-label="Play khỏe lại (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="khỏe lại" data-audio="audio/khoe-lai-omnivoice.mp3" aria-label="Play khỏe lại (OmniVoice)">▶</button>
+    (“become healthy again”),
+    <span class="vi" lang="vi">lại sức</span><button class="play-btn" type="button" data-vi="lại sức" data-audio="audio/lai-suc.mp3" aria-label="Play lại sức">▶</button>
+<button class="play-btn" type="button" data-vi="lại sức" data-audio="audio/lai-suc-vieneu.mp3" aria-label="Play lại sức (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="lại sức" data-audio="audio/lai-suc-omnivoice.mp3" aria-label="Play lại sức (OmniVoice)">▶</button>
+    (“regain strength”).
+  </p>
+
+  <h3>2. Restitution or reversal — returning something to its original place or owner</h3>
+
+  <p>
+    This is the “return” idea applied to objects or actions.
+    <span class="vi" lang="vi">Trả lại tiền</span><button class="play-btn" type="button" data-vi="Trả lại tiền" data-audio="audio/tra-lai-tien.mp3" aria-label="Play Trả lại tiền">▶</button>
+<button class="play-btn" type="button" data-vi="Trả lại tiền" data-audio="audio/tra-lai-tien-vieneu.mp3" aria-label="Play Trả lại tiền (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="Trả lại tiền" data-audio="audio/tra-lai-tien-omnivoice.mp3" aria-label="Play Trả lại tiền (OmniVoice)">▶</button>
+    means “return the money.”
+    <span class="vi" lang="vi">Cãi lại</span><button class="play-btn" type="button" data-vi="Cãi lại" data-audio="audio/cai-lai.mp3" aria-label="Play Cãi lại">▶</button>
+<button class="play-btn" type="button" data-vi="Cãi lại" data-audio="audio/cai-lai-vieneu.mp3" aria-label="Play Cãi lại (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="Cãi lại" data-audio="audio/cai-lai-omnivoice.mp3" aria-label="Play Cãi lại (OmniVoice)">▶</button>
+    means “talk back” or “argue back” — reversing the direction of the interaction.
+  </p>
+
+  <h3>3. Narrowing or containing — “back” or “in”</h3>
+
+  <p>
+    Here the idea is of movement inward or backward, as in
+    <span class="vi" lang="vi">nằm co lại</span><button class="play-btn" type="button" data-vi="nằm co lại" data-audio="audio/nam-co-lai.mp3" aria-label="Play nằm co lại">▶</button>
+<button class="play-btn" type="button" data-vi="nằm co lại" data-audio="audio/nam-co-lai-vieneu.mp3" aria-label="Play nằm co lại (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="nằm co lại" data-audio="audio/nam-co-lai-omnivoice.mp3" aria-label="Play nằm co lại (OmniVoice)">▶</button>
+    (“curl up”),
+    <span class="vi" lang="vi">gói lại</span><button class="play-btn" type="button" data-vi="gói lại" data-audio="audio/goi-lai.mp3" aria-label="Play gói lại">▶</button>
+<button class="play-btn" type="button" data-vi="gói lại" data-audio="audio/goi-lai-vieneu.mp3" aria-label="Play gói lại (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="gói lại" data-audio="audio/goi-lai-omnivoice.mp3" aria-label="Play gói lại (OmniVoice)">▶</button>
+    (“wrap up”),
+    <span class="vi" lang="vi">khóa lại</span><button class="play-btn" type="button" data-vi="khóa lại" data-audio="audio/khoa-lai.mp3" aria-label="Play khóa lại">▶</button>
+<button class="play-btn" type="button" data-vi="khóa lại" data-audio="audio/khoa-lai-vieneu.mp3" aria-label="Play khóa lại (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="khóa lại" data-audio="audio/khoa-lai-omnivoice.mp3" aria-label="Play khóa lại (OmniVoice)">▶</button>
+    (“lock up”).
+  </p>
+
+  <h3>4. Unexpectedness or contrast — “but,” “yet,” or “however”</h3>
+
+  <p>
+    This is where “lại” can feel very far from “again.” It signals that something
+    is contrary to what is normal or expected. For example:
+  </p>
+
+  <blockquote>
+    <span class="vi" lang="vi">Mọi khi về sớm, sao hôm nay lại về muộn?</span><button class="play-btn" type="button" data-vi="Mọi khi về sớm, sao hôm nay lại về muộn?" data-audio="audio/moi-khi-ve-som-sao-hom-nay-lai-ve-muon.mp3" aria-label="Play Mọi khi về sớm, sao hôm nay lại về muộn?">▶</button>
+<button class="play-btn" type="button" data-vi="Mọi khi về sớm, sao hôm nay lại về muộn?" data-audio="audio/moi-khi-ve-som-sao-hom-nay-lai-ve-muon-vieneu.mp3" aria-label="Play Mọi khi về sớm, sao hôm nay lại về muộn? (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="Mọi khi về sớm, sao hôm nay lại về muộn?" data-audio="audio/moi-khi-ve-som-sao-hom-nay-lai-ve-muon-omnivoice.mp3" aria-label="Play Mọi khi về sớm, sao hôm nay lại về muộn? (OmniVoice)">▶</button>
+    <br>
+    “Every other day you come home early, why <strong>are you</strong> late today?”
+  </blockquote>
+
+  <p>
+    It marks a reversal of expectation, which is still a kind of “opposite direction”
+    at the discourse level.
+  </p>
+
+  <h3>5. Addition or continuation — “and also,” “moreover”</h3>
+
+  <p>
+    In the structure
+    <span class="vi" lang="vi">đã… lại…</span><button class="play-btn" type="button" data-vi="đã… lại…" data-audio="audio/da-lai.mp3" aria-label="Play đã… lại…">▶</button>
+<button class="play-btn" type="button" data-vi="đã… lại…" data-audio="audio/da-lai-vieneu.mp3" aria-label="Play đã… lại… (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="đã… lại…" data-audio="audio/da-lai-omnivoice.mp3" aria-label="Play đã… lại… (OmniVoice)">▶</button>,
+    it indicates that one quality or action is added alongside another. For example:
+  </p>
+
+  <blockquote>
+    <span class="vi" lang="vi">Cậu bé ấy đã học giỏi, lại còn hát hay</span><button class="play-btn" type="button" data-vi="Cậu bé ấy đã học giỏi, lại còn hát hay" data-audio="audio/cau-be-ay-da-hoc-gioi-lai-con-hat-hay.mp3" aria-label="Play Cậu bé ấy đã học giỏi, lại còn hát hay">▶</button>
+<button class="play-btn" type="button" data-vi="Cậu bé ấy đã học giỏi, lại còn hát hay" data-audio="audio/cau-be-ay-da-hoc-gioi-lai-con-hat-hay-vieneu.mp3" aria-label="Play Cậu bé ấy đã học giỏi, lại còn hát hay (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="Cậu bé ấy đã học giỏi, lại còn hát hay" data-audio="audio/cau-be-ay-da-hoc-gioi-lai-con-hat-hay-omnivoice.mp3" aria-label="Play Cậu bé ấy đã học giỏi, lại còn hát hay (OmniVoice)">▶</button>
+    <br>
+    “That boy is not only good at studying, <strong>but also</strong> sings well.”
+  </blockquote>
+
+  <h3>6. In question structures — “why…?” or “how come…?”</h3>
+
+  <p>
+    Combined with “sao,” “lại” often forms questions expressing surprise or challenge:
+  </p>
+
+  <blockquote>
+    <span class="vi" lang="vi">Sao anh lại nghĩ thế?</span><button class="play-btn" type="button" data-vi="Sao anh lại nghĩ thế?" data-audio="audio/sao-anh-lai-nghi-the.mp3" aria-label="Play Sao anh lại nghĩ thế?">▶</button>
+<button class="play-btn" type="button" data-vi="Sao anh lại nghĩ thế?" data-audio="audio/sao-anh-lai-nghi-the-vieneu.mp3" aria-label="Play Sao anh lại nghĩ thế? (VieNeu)">▶</button>
+<button class="play-btn" type="button" data-vi="Sao anh lại nghĩ thế?" data-audio="audio/sao-anh-lai-nghi-the-omnivoice.mp3" aria-label="Play Sao anh lại nghĩ thế? (OmniVoice)">▶</button>
+    <br>
+    “Why do you think that?”
+  </blockquote>
+
+  <h2>A crucial point: position matters</h2>
+
+  <p>
+    “lại” behaves differently depending on whether it comes <strong>before</strong>
+    or <strong>after</strong> the verb. When it precedes the verb, it can have either
+    a <strong>repetitive</strong> reading (“again”) or a <strong>restitutive</strong>
+    reading (“back to the original state”). When it follows the verb, it generally
+    has only the <strong>restitutive</strong> reading (“back,” “again” in the sense
+    of restoring). This is why swapping “lại” and the verb can change the meaning
+    significantly.
+  </p>
+
+  <h2>In short</h2>
+
+  <p>
+    So “lại” is <strong>not</strong> a word with two unrelated, arbitrary meanings.
+    It is a single word whose core sense of <strong>“return” or “reverse direction”</strong>
+    has been extended metaphorically into a wide range of grammatical functions:
+    repetition, restitution, unexpectedness, addition, and more. The many uses are
+    related through that underlying idea of coming back, turning back, or going
+    against the expected direction. It is a remarkably flexible word, but its
+    flexibility follows a coherent pattern.
+  </p>
+
+  <p class="note">
+    Audio status: the <code>data-audio</code> paths above are the placeholders
+    filled in by the agent. If you leave the voice source on <em>Audio files</em>
+    and a file is missing, the page falls back to the first Vietnamese browser
+    voice. To hear a specific browser voice, pick it in the voice-source panel.
+  </p>
+
+</main>
+
+<script>
+  (function () {
+    "use strict";
+
+    /* ---------- Constants & state ---------- */
+
+    const SAMPLE       = "Cậu bé ấy đã học giỏi, lại còn hát hay";
+    const VI_RE        = /^vi([-_]|$)/i;
+
+    let allVoices      = [];
+    let currentSource  = { type: "audio" };   // or { type: "voice", key: "Name|lang" }
+    let currentAudio   = null;
+
+    /* ---------- DOM refs ---------- */
+
+    const voiceStatusEl  = document.getElementById("voiceStatus");
+    const voiceOptionsEl = document.getElementById("voiceOptions");
+    const showAllEl      = document.getElementById("showAllVoices");
+
+    /* ---------- Helpers ---------- */
+
+    function isVietnamese(voice) {
+      return VI_RE.test(voice.lang || "");
+    }
+
+    function voiceKey(voice) {
+      return (voice.name || "") + "|" + (voice.lang || "");
+    }
+
+    function findVoiceByKey(key) {
+      return allVoices.find(function (v) { return voiceKey(v) === key; }) || null;
+    }
+
+    function detectBrowser() {
+      const ua = navigator.userAgent || "";
+      if (/Firefox\//.test(ua)) return "Firefox";
+      if (/Edg\//.test(ua))     return "Edge";
+      if (/Chrome\//.test(ua))  return "Chrome";
+      return "this browser";
+    }
+
+    /* ---------- Voice discovery ---------- */
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) {
+        voiceStatusEl.textContent =
+          "This browser does not support the Web Speech API.";
+        renderVoicePanel();          // show audio-only option
+        return;
+      }
+
+      allVoices = window.speechSynthesis.getVoices();
+
+      if (!allVoices.length) {
+        voiceStatusEl.textContent = "Waiting for browser voices…";
+        return;
+      }
+
+      renderVoicePanel();
+    }
+
+    /* ---------- Voice source panel ---------- */
+
+    function renderVoicePanel() {
+      const viVoices = allVoices.filter(isVietnamese);
+      const showAll  = showAllEl.checked;
+      const browser  = detectBrowser();
+
+      if (allVoices.length) {
+        voiceStatusEl.textContent =
+          browser + ": " + allVoices.length + " browser voice(s), " +
+          viVoices.length + " Vietnamese.";
+      }
+
+      voiceOptionsEl.innerHTML = "";
+
+      // 1. Audio files (agent) option
+      voiceOptionsEl.appendChild(makeAudioOption());
+
+      // 2. Browser voices
+      let toShow = showAll ? allVoices.slice() : viVoices.slice();
+      toShow.sort(function (a, b) {
+        const av = isVietnamese(a) ? 0 : 1;
+        const bv = isVietnamese(b) ? 0 : 1;
+        if (av !== bv) return av - bv;
+        return (a.name || "").localeCompare(b.name || "");
+      });
+
+      toShow.forEach(function (voice) {
+        voiceOptionsEl.appendChild(makeVoiceOption(voice));
+      });
+
+      // If currently selected voice is no longer visible (e.g. unchecked "show all"),
+      // fall back to audio mode so the radio state stays consistent.
+      if (currentSource.type === "voice" &&
+          !toShow.some(function (v) { return voiceKey(v) === currentSource.key; })) {
+        currentSource = { type: "audio" };
+        renderVoicePanel();
+      }
+    }
+
+    function makeAudioOption() {
+      const wrap = document.createElement("div");
+      wrap.className = "voice-option";
+
+      const input = document.createElement("input");
+      input.type  = "radio";
+      input.name  = "voiceChoice";
+      input.id    = "voiceAudio";
+      input.value = "audio";
+      input.checked = currentSource.type === "audio";
+      input.addEventListener("change", function () {
+        currentSource = { type: "audio" };
+        renderVoicePanel();
+      });
+
+      const label = document.createElement("label");
+      label.htmlFor = "voiceAudio";
+      label.innerHTML =
+        "<strong>Audio files</strong>" +
+        '<span class="voice-tag agent">agent</span>' +
+        '<span class="voice-meta">MP3/WAV generated by the Python TTS agent. ' +
+        "Falls back to the first Vietnamese browser voice if a file is missing.</span>";
+
+      wrap.appendChild(input);
+      wrap.appendChild(label);
+
+      const testBtn = document.createElement("button");
+      testBtn.type = "button";
+      testBtn.className = "test-btn";
+      testBtn.textContent = "▶ test";
+      testBtn.setAttribute("aria-label", "Test audio file source on the sample sentence");
+      testBtn.addEventListener("click", function () {
+        // test with the audio file path of the sample sentence if present, else fallback
+        const sampleBtn = findPhraseButtonByText(SAMPLE);
+        if (sampleBtn) {
+          playPhrase(sampleBtn);
+        } else {
+          speakFallback(SAMPLE);
+        }
+      });
+
+      wrap.appendChild(testBtn);
+      return wrap;
+    }
+
+    function makeVoiceOption(voice) {
+      const wrap = document.createElement("div");
+      wrap.className = "voice-option";
+
+      const key = voiceKey(voice);
+
+      const input = document.createElement("input");
+      input.type  = "radio";
+      input.name  = "voiceChoice";
+      input.id    = "voice-" + key.replace(/[^a-z0-9]/gi, "_");
+      input.value = key;
+      input.checked = currentSource.type === "voice" && currentSource.key === key;
+      input.addEventListener("change", function () {
+        currentSource = { type: "voice", key: key };
+        renderVoicePanel();
+      });
+
+      const label = document.createElement("label");
+      label.htmlFor = input.id;
+
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = voice.name || "(unnamed)";
+
+      const tag = document.createElement("span");
+      tag.className = "voice-tag " + (voice.localService ? "local" : "online");
+      tag.textContent = voice.localService ? "local" : "online";
+
+      const meta = document.createElement("span");
+      meta.className = "voice-meta";
+      meta.textContent = (voice.lang || "?") + (isVietnamese(voice) ? " · Vietnamese" : "");
+
+      label.appendChild(nameSpan);
+      label.appendChild(tag);
+      label.appendChild(meta);
+
+      wrap.appendChild(input);
+      wrap.appendChild(label);
+
+      const testBtn = document.createElement("button");
+      testBtn.type = "button";
+      testBtn.className = "test-btn";
+      testBtn.textContent = "▶ test";
+      testBtn.setAttribute("aria-label", "Test voice " + (voice.name || ""));
+      testBtn.addEventListener("click", function () {
+        speakWithVoice(SAMPLE, voice);
+      });
+
+      wrap.appendChild(testBtn);
+      return wrap;
+    }
+
+    /* ---------- Phrase playback ---------- */
+
+    function findPhraseButtonByText(text) {
+      const buttons = document.querySelectorAll(".play-btn");
+      for (let i = 0; i < buttons.length; i++) {
+        if (buttons[i].dataset.vi === text) return buttons[i];
+      }
+      return null;
+    }
+
+    function stopEverything() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (currentAudio) {
+        try { currentAudio.pause(); currentAudio.src = ""; } catch (e) {}
+        currentAudio = null;
+      }
+    }
+
+    function tryPlayAudio(path) {
+      return new Promise(function (resolve) {
+        if (!path) { resolve(false); return; }
+        try {
+          const audio = new Audio(path);
+          currentAudio = audio;
+          const p = audio.play();
+          if (p && typeof p.then === "function") {
+            p.then(function () { resolve(true); })
+             .catch(function () { resolve(false); });
+          } else {
+            // older browsers may not return a promise
+            resolve(true);
+          }
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    }
+
+    function speakWithVoice(text, voice) {
+      if (!("speechSynthesis" in window)) {
+        console.warn("Web Speech API not available.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (voice) {
+        utterance.voice = voice;
+        utterance.lang  = voice.lang || "vi-VN";
+      } else {
+        utterance.lang = "vi-VN";
+      }
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakFallback(text) {
+      // Fallback when in audio mode but no file is available:
+      // use the first Vietnamese browser voice, else the browser default.
+      const viVoice = allVoices.find(isVietnamese) || null;
+      speakWithVoice(text, viVoice);
+    }
+
+    async function playPhrase(button) {
+      const text      = button.dataset.vi;
+      const audioPath = button.dataset.audio;
+
+      stopEverything();
+
+      if (currentSource.type === "voice") {
+        const voice = findVoiceByKey(currentSource.key);
+        if (voice) {
+          speakWithVoice(text, voice);
+          return;
+        }
+        // selected voice disappeared: fall through to audio/fallback
+      }
+
+      // audio mode (or voice vanished)
+      const ok = await tryPlayAudio(audioPath);
+      if (!ok) {
+        speakFallback(text);
+      }
+    }
+
+    /* ---------- Wiring ---------- */
+
+    document.addEventListener("click", function (event) {
+      const button = event.target.closest(".play-btn");
+      if (!button) return;
+      playPhrase(button);
+    });
+
+    showAllEl.addEventListener("change", renderVoicePanel);
+
+    // Voices load asynchronously in every browser.
+    loadVoices();
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+      window.speechSynthesis.getVoices();
+    }
+  })();
+</script>
+</body>
+</html>
