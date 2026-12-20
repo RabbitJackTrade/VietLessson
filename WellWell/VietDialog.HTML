@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vietnamese Dialog & Audio Pronunciations</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #f4f7f6;
+            color: #333;
+            background:
+                radial-gradient(circle at top left, #e8f4fd 0, transparent 35%),
+                #f4f7f6;
+        }
+        .container {
+            max-width: none;
+            margin: 0 auto;
+            background: #fff;
+            padding: 15px;
+            border-radius:2px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 24px;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 15px;
+        }
+        .voice-play {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+            min-height: 26px;
+            padding: 3px 9px;
+            border: 1px solid #1d4ed8 !important;
+            border-radius: 4px;
+            background: #2563eb !important;
+            color: #ffffff !important;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 600;
+            text-align: left;
+        }
+        .voice-play:hover {
+            background: #1d4ed8 !important;
+            color: #ffffff !important;
+            border-color: #1e40af !important;
+        }
+        .voice-play svg {
+            width: 17px !important;
+            height: 17px !important;
+            flex: 0 0 auto !important;
+            fill: #ffffff !important;
+        }
+        .voice-play:hover svg {
+            fill: #ffffff !important;
+        }
+        .voice-play:focus-visible {
+            outline: 2px solid #3b82f6 !important;
+            outline-offset: 2px;
+        }
+        .audio-source {
+            display: none;
+        }
+        .vocab-tip {
+            position: relative;
+            background: #fef3c7;
+            border-bottom: 2px dotted #d97706;
+            border-radius: 3px;
+            padding: 0 2px;
+            cursor: help;
+            outline: none;
+        }
+        .vocab-tip:hover,
+        .vocab-tip:focus {
+            background: #fde68a;
+        }
+        .vocab-tip::after {
+            content: attr(data-tip);
+            position: absolute;
+            left: 50%;
+            top: calc(100% + 8px);
+            transform: translateX(-50%) translateY(-4px);
+            min-width: 350px;
+            max-width: 95vw;
+            margin-left: 12px;
+            background: #1e293b;
+            color: #f8fafc;
+            font-size: 13px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 1.5;
+            text-align: left;
+            padding: 10px 14px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+            z-index: 100;
+            pointer-events: auto;
+            white-space: normal;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        .vocab-tip::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: calc(100% + 2px);
+            transform: translateX(-50%) translateY(-4px);
+            border: 6px solid transparent;
+            border-bottom-color: #1e293b;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+            z-index: 101;
+            pointer-events: none;
+        }
+        .vocab-tip:hover::after,
+        .vocab-tip:focus::after,
+        .vocab-tip:hover::before,
+        .vocab-tip:focus::before {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        @media (max-width: 700px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Vietnamese Dialog & Audio Pronunciations</h1>
+        <!-- Dialog Section -->
+        <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+            <h2 style="margin-top: 0; color: #2c3e50; font-size: 20px; border-bottom: 1px solid #eaeaea; padding-bottom: 10px;">Dialogue: "Well Well" (Vietnamese Conversation)</h2>
+            <p style="color: #64748b; font-size: 14px; margin-bottom: 15px;">A conversation between Minh and Lan from <code>well well dialog.csv</code>. Below are 4 distinct voice versions, each featuring 5 audio clips (one for each dialogue line) with male and female voices appropriately assigned.</p>
+            
+            <div style="background: #f8fafc; padding: 15px; border-radius: 6px; margin-bottom: 20px; border-left: 4px solid #3b82f6;">
+                <ol style="margin: 0; padding-left: 20px; line-height: 1.6; font-size: 14px;">
+                    <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 6px;">
+                        <span style="flex: 1 1 55%;"><strong>Minh:</strong> Lan ơi, sao hôm nay <span class="vocab-tip" tabindex="0" data-tip='maternal uncle, standard, friendly pronoun for "you" between close friends or classmates of the same age. Can be used for both male and female friends. When one person uses cậu for "you," they almost always use mình for "I"'>cậu</span> <span class="vocab-tip" tabindex="0" data-tip='Generally, thế is a versatile Northern Vietnamese word that translates to "so," "like that," or "how/why" depending on its position in a sentence. (In Southern Vietnam, it is almost always replaced by vậy.) In "vui thế," the word thế acts as a sentence-ending emotion particle meaning "so" or "such," turning the phrase into "so happy!"'>vui thế</span>? Cười <span class="vocab-tip" tabindex="0" data-tip='adv. all the time; always; throughout'>suốt</span> <span class="vocab-tip" tabindex="0" data-tip='A single time phrase built on the paired preposition pattern "từ [A] đến [B]" ("from [A] to/until [B]"). literally translates to "from morning until now," showing that an action started in the morning and is still happening at the moment of speaking. Break down: • từ: from / since; • sáng: morning; • đến: to / until / up to; • giờ: now (short for bây giờ).'>từ sáng đến giờ</span>!</span>
+                        <span style="flex: 1 1 40%; color: #64748b; font-style: italic; text-align: right;">Lan, why are you so happy today? You&rsquo;ve been smiling all morning!</span>
+                    </li>
+                    <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 6px;">
+                        <span style="flex: 1 1 55%;"><strong>Lan:</strong> Hôm nay là sinh nhật của mình mà! Mình <span class="vocab-tip" tabindex="0" data-tip='The phrase means "just received," built from a recent-past time marker ("mới"), the core action verb ("nhận"), and a resultative verb ("được"). Breakdown: • mới ("just" / "recently"): Placed before the verb, mới acts as a time marker showing the action happened a very short time ago (similar to vừa or vừa mới); • nhận ("to receive" / "to accept"): The main action verb. • được ("to obtain" / "achieved"): Placed after a verb, được is a resultative marker. It shows that the action successfully reached its goal—meaning the gift actually ended up in Lan&rsquo;s hands.'>mới nhận được</span> một <span class="vocab-tip" tabindex="0" data-tip='[classifier + "gift"]'>món quà</span> <span class="vocab-tip" tabindex="0" data-tip="Special">đặc biệt</span>.
+                        <span style="flex: 1 1 40%; color: #64748b; font-style: italic; text-align: right;">Today is my birthday! I just received a special gift.</span>
+                    </li>
+                    <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 6px;">
+                        <span style="flex: 1 1 55%;"><strong>Minh:</strong> Chà, chà, chà... Ai <span class="vocab-tip" tabindex="0" data-tip='"tặng" means (the verb) "to gift". So "tặng quà" basically means "to gift a gift". "Tặng" does not need "quà"—it can stand alone or be paired directly with whatever specific item is being gifted. • Paired with a specific item: Anh Nam tặng hoa cho Lan. (Nam gifted flowers to Lan.) • Paired with a pronoun/object already known: Cái áo này đẹp quá, anh tặng em nhé! (This shirt is so pretty, let me gift it to you!) • Why "quà" is used here: When you don&rsquo;t specify what the item is yet—just as Minh doesn&rsquo;t know what Lan received—you use quà as a generic placeholder ("a gift"). Also note: Classifiers like "món" are required when you count a specific item (like "một món quà" = a/one gift), but are dropped when talking about the concept generally ("tặng quà" = gift-giving). • Line 2 (một món quà đặc biệt): Because Lan specifies one particular gift (một), Vietnamese requires the classifier món (used for dishes, items, or gifts) right before the noun quà. • Line 3 (tặng quà): Minh is asking about the general act of giving a gift without counting it. Dropping the classifier turns tặng quà into a smooth, general verb-object phrase ("to give a gift" / "to gift"), much like saying "to go shopping" or "to give presents" in English.'>tặng quà</span> <span class="vocab-tip" tabindex="0" data-tip='When "cho" comes after another verb, it stops acting as the main verb "to give" and becomes the preposition "to" or "for" (marking the recipient). This word often plays different roles depending on where it sits in a sentence: • As a main verb: Anh Nam cho Lan một cuốn sách. (Nam gave Lan a book.); • As a preposition ([Verb] + [Object] + cho + [Recipient]): Ai tặng quà cho cậu? (Who gifted a gift to you?); Because tặng already serves as the main action verb ("to gift"), cho simply acts as a directional arrow pointing to the person receiving it (cho cậu = "to you"). (Note: In casual speech, Vietnamese speakers can actually drop cho if the recipient comes right after tặng—such as "Ai tặng cậu quà thế?"—which translates to "Who gifted you a present?")'>cho cậu</span> thế?</span>
+                        <span style="flex: 1 1 40%; color: #64748b; font-style: italic; text-align: right;">Well, well, well... Who gave you that gift?</span>
+                    </li>
+                    <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 6px;">
+                        <span style="flex: 1 1 55%;"><strong>Lan:</strong> Là anh Nam <span class="vocab-tip" tabindex="0" data-tip='Here, "tặng" stands alone (without a following object) because the gift was already mentioned. Đấy (pronounced đấy in the North, and almost always replaced by đó in the South) is a very common Northern sentence-ending particle. When added to the end of a statement, it signals: • "I&rsquo;m letting you in on the answer / pointing out a fact."; • It softens the sentence so it doesn&rsquo;t sound blunt, often carrying a warm, slightly playful, or proud undertone.'>tặng đấy</span>. Mình thích món quà này lắm lắm lắm!</span>
+                        <span style="flex: 1 1 40%; color: #64748b; font-style: italic; text-align: right;">Nam gave it to me. I really, really, really like this gift!</span>
+                    </li>
+                    <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px;">
+                        <span style="flex: 1 1 55%;"><strong>Minh:</strong> À, <span class="vocab-tip" tabindex="0" data-tip='A set idiomatic expression meaning "so that&rsquo;s how it is" or "so that&rsquo;s why," literally translating to "turns out [it] is like that." Word-by-Word Breakdown: • ra ("to come out" / "to turn out"): Here, ra is shortened from hóa ra ("it turns out"), signaling a sudden realization or uncovering of the truth. • là ("is" / "to be"): Connects the realization to the situation just explained. • vậy ("so" / "like that" / "thus"): Refers back to what Lan just revealed (that Nam gave her the gift).'>ra là vậy</span>... <span class="vocab-tip" tabindex="0" data-tip='A set conjunction meaning "no wonder" or "that explains why." Common Variations & Synonyms: • Bảo sao: A very common, slightly more casual synonym meaning the exact same thing ("Bảo sao hôm nay cậu vui thế!" = "No wonder you&rsquo;re so happy today!"). • Hèn gì / Hèn chi: The most common Southern Vietnamese equivalents for "no wonder" ("Hèn gì hôm nay bạn vui vậy!").'>Thảo nào</span> hôm nay cậu <span class="vocab-tip" tabindex="0" data-tip='In "vui như thế," adding "như" ("like / as") shifts the meaning from a direct exclamation ("so happy!") to a comparison ("happy like that" / "that happy"), referring back to the specific happiness Minh noticed earlier. While both phrases are grammatically valid in either spot, adding như changes how the sentence connects to the conversation: 1. "Vui thế" (Line 1) = Direct Exclamation • Pattern: [Adjective] + thế • Meaning: "So happy!" • Why Minh uses it in Line 1: Minh is seeing Lan&rsquo;s big smile for the very first time and reacting on the spot. There is nothing earlier in the conversation to refer back to yet, so thế acts purely as an emotional intensifier ("Why are you so happy today?"). 2. "Vui như thế" (Line 5) = Referring Back ("Like That") • Pattern: [Adjective] + như thế (literally "happy like that") • Meaning: "That happy" / "happy like that" • Why Minh uses it in Line 5: By line 5, Lan&rsquo;s nonstop smiling is now an established fact that they have both just discussed. By inserting như ("like"), Minh points back to that specific level of happiness ("No wonder you&rsquo;re happy like that [as I saw earlier]!"). Sometimes you see "vui như thế này," adding "này" ("this") shifts the phrase from "like that" (như thế) to "like this" (như thế này), pointing directly to the happiness happening right in front of the speaker&rsquo;s eyes. It follows the exact same [Adjective] + như + [Demonstrative] comparison pattern—you are simply swapping "that" (thế) for "this" (thế này): 3. Breaking Down the Shift • như thế = "like that" (refers back to something already mentioned, seen earlier, or slightly removed from the immediate moment). • như thế này = "like this" (points directly to the immediate scene unfolding right now in front of you). 4. Quick Comparison Table: vui thế (happy so!) = so happy! — General exclamation in the moment. vui như thế (happy like that) = that happy — Refers back to a state observed earlier. vui như thế này (happy like this) = this happy — Points directly to the current scene happening right now. (Note: In Southern Vietnamese, như thế này is most commonly heard as như vầy—a natural contraction of như vậy này—or như thế này in more formal/written contexts.)'>vui như thế</span>!</span>
+                        <span style="flex: 1 1 40%; color: #64748b; font-style: italic; text-align: right;">Ah, I see... No wonder you&rsquo;re so happy today!</span>
+                    </li>
+                </ol>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
+                <!-- Version 1 -->
+                <div style="background: #f1f5f9; padding: 15px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    <h3 style="margin-top: 0; font-size: 16px; color: #1e293b;">Version 1 (Edge-TTS)</h3>
+                    <p style="font-size: 12px; color: #64748b; margin: 4px 0 10px 0;">Minh: vi-VN-NamMinhNeural | Lan: vi-VN-HoaiMyNeural</p>
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v1-r0-m')"><span>▶ Line 1 (Minh)</span></button>
+                        <audio id="audio-v1-r0-m" class="audio-source" preload="none"><source src="Audio/v1_row_0_minh.mp3" type="audio/mpeg">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v1-r1-l')"><span>▶ Line 2 (Lan)</span></button>
+                        <audio id="audio-v1-r1-l" class="audio-source" preload="none"><source src="Audio/v1_row_1_lan.mp3" type="audio/mpeg">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v1-r2-m')"><span>▶ Line 3 (Minh)</span></button>
+                        <audio id="audio-v1-r2-m" class="audio-source" preload="none"><source src="Audio/v1_row_2_minh.mp3" type="audio/mpeg">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v1-r3-l')"><span>▶ Line 4 (Lan)</span></button>
+                        <audio id="audio-v1-r3-l" class="audio-source" preload="none"><source src="Audio/v1_row_3_lan.mp3" type="audio/mpeg">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v1-r4-m')"><span>▶ Line 5 (Minh)</span></button>
+                        <audio id="audio-v1-r4-m" class="audio-source" preload="none"><source src="Audio/v1_row_4_minh.mp3" type="audio/mpeg">Audio not supported</audio>
+                    </div>
+                </div>
+
+                <!-- Version 2 -->
+                <div style="background: #f1f5f9; padding: 15px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    <h3 style="margin-top: 0; font-size: 16px; color: #1e293b;">Version 2 (VieNeu)</h3>
+                    <p style="font-size: 12px; color: #64748b; margin: 4px 0 10px 0;">Minh: Adam b&#7921;a | Lan: Tr&#250;c Ly</p>
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v2-r0-m')"><span>▶ Line 1 (Minh)</span></button>
+                        <audio id="audio-v2-r0-m" class="audio-source" preload="none"><source src="Audio/v2_row_0_minh.wav" type="audio/wav">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v2-r1-l')"><span>▶ Line 2 (Lan)</span></button>
+                        <audio id="audio-v2-r1-l" class="audio-source" preload="none"><source src="Audio/v2_row_1_lan.wav" type="audio/wav">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v2-r2-m')"><span>▶ Line 3 (Minh)</span></button>
+                        <audio id="audio-v2-r2-m" class="audio-source" preload="none"><source src="Audio/v2_row_2_minh.wav" type="audio/wav">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v2-r3-l')"><span>▶ Line 4 (Lan)</span></button>
+                        <audio id="audio-v2-r3-l" class="audio-source" preload="none"><source src="Audio/v2_row_3_lan.wav" type="audio/wav">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v2-r4-m')"><span>▶ Line 5 (Minh)</span></button>
+                        <audio id="audio-v2-r4-m" class="audio-source" preload="none"><source src="Audio/v2_row_4_minh.wav" type="audio/wav">Audio not supported</audio>
+                    </div>
+                </div>
+
+                <!-- Version 3 -->
+                <div style="background: #f1f5f9; padding: 15px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    <h3 style="margin-top: 0; font-size: 16px; color: #1e293b;">Version 3 (VieNeu)</h3>
+                    <p style="font-size: 12px; color: #64748b; margin: 4px 0 10px 0;">Minh: Thi&#7879;n Minh | Lan: Mai Anh</p>
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v3-r0-m')"><span>▶ Line 1 (Minh)</span></button>
+                        <audio id="audio-v3-r0-m" class="audio-source" preload="none"><source src="Audio/v3_row_0_minh.wav" type="audio/wav">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v3-r1-l')"><span>▶ Line 2 (Lan)</span></button>
+                        <audio id="audio-v3-r1-l" class="audio-source" preload="none"><source src="Audio/v3_row_1_lan.wav" type="audio/wav">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v3-r2-m')"><span>▶ Line 3 (Minh)</span></button>
+                        <audio id="audio-v3-r2-m" class="audio-source" preload="none"><source src="Audio/v3_row_2_minh.wav" type="audio/wav">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v3-r3-l')"><span>▶ Line 4 (Lan)</span></button>
+                        <audio id="audio-v3-r3-l" class="audio-source" preload="none"><source src="Audio/v3_row_3_lan.wav" type="audio/wav">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v3-r4-m')"><span>▶ Line 5 (Minh)</span></button>
+                        <audio id="audio-v3-r4-m" class="audio-source" preload="none"><source src="Audio/v3_row_4_minh.wav" type="audio/wav">Audio not supported</audio>
+                    </div>
+                </div>
+
+                <!-- Version 4 -->
+                <div style="background: #f1f5f9; padding: 15px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                    <h3 style="margin-top: 0; font-size: 16px; color: #1e293b;">Version 4 (OmniVoice)</h3>
+                    <p style="font-size: 12px; color: #64748b; margin: 4px 0 10px 0;">Minh: male, young adult | Lan: female, young adult</p>
+                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v4-r0-m')"><span>▶ Line 1 (Minh)</span></button>
+                        <audio id="audio-v4-r0-m" class="audio-source" preload="none"><source src="Audio/v4_row_0_minh.wav" type="audio/wav">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v4-r1-l')"><span>▶ Line 2 (Lan)</span></button>
+                        <audio id="audio-v4-r1-l" class="audio-source" preload="none"><source src="Audio/v4_row_1_lan.wav" type="audio/wav">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v4-r2-m')"><span>▶ Line 3 (Minh)</span></button>
+                        <audio id="audio-v4-r2-m" class="audio-source" preload="none"><source src="Audio/v4_row_2_minh.wav" type="audio/wav">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v4-r3-l')"><span>▶ Line 4 (Lan)</span></button>
+                        <audio id="audio-v4-r3-l" class="audio-source" preload="none"><source src="Audio/v4_row_3_lan.wav" type="audio/wav">Audio not supported</audio>
+                        <button class="voice-play" type="button" onclick="playAudio('audio-v4-r4-m')"><span>▶ Line 5 (Minh)</span></button>
+                        <audio id="audio-v4-r4-m" class="audio-source" preload="none"><source src="Audio/v4_row_4_minh.wav" type="audio/wav">Audio not supported</audio>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function playAudio(audioId) {
+            const selectedAudio = document.getElementById(audioId);
+            if (!selectedAudio) {
+                console.error('Audio element not found:', audioId);
+                return;
+            }
+
+            if (!selectedAudio.paused) {
+                selectedAudio.pause();
+                selectedAudio.currentTime = 0;
+                return;
+            }
+
+            document.querySelectorAll('audio').forEach(audio => {
+                audio.pause();
+                audio.currentTime = 0;
+            });
+
+            selectedAudio.play().catch(error => {
+                console.error('Unable to play audio:', error);
+            });
+        }
+    </script>
+</body>
+</html>
